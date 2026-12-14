@@ -4,6 +4,9 @@
   "description": "A photo gallery starter kit built with the static site generator Eleventy",
   "main": ".eleventy.js",
   "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
     "build": "npm-run-all build:*",
     "start": "npm-run-all watch:*",
