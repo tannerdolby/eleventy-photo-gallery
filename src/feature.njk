@@ -52,13 +52,13 @@ url: https://eleventy-gallery.netlify.app
                     </div>
                     <div class="prev-next">
                         {% if pagination.href.previous %}
-                            <a class="prev" href="{{ pagination.href.previous }}"><span class="lt">&larr;</span> Prev</a>
+                            <a class="prev" href="{{ pagination.href.previous }}#main"><span class="lt">&larr;</span> Prev</a>
                         {% endif %}
                         {% if pagination.href.next %}
                             {% if not pagination.href.previous %}
-                            <a class="next" style="margin-left: auto; margin-right: 0;" href="{{ pagination.href.next }}">Next <span class="gt">&rarr;</span></a>
+                            <a class="next" style="margin-left: auto; margin-right: 0;" href="{{ pagination.href.next }}#main">Next <span class="gt">&rarr;</span></a>
                             {% else %}
-                            <a class="next" href="{{ pagination.href.next }}">Next <span class="gt">&rarr;</span></a>
+                            <a class="next" href="{{ pagination.href.next }}#main">Next <span class="gt">&rarr;</span></a>
                             {% endif %}
                         {% endif %}
                     </div>
