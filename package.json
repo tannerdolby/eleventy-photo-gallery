@@ -3,6 +3,7 @@
   "version": "1.3.2",
   "description": "A photo gallery starter kit built with the static site generator Eleventy",
   "main": ".eleventy.js",
+  "type": "module",
   "scripts": {
     "build": "npm-run-all build:*",
     "start": "npm-run-all watch:*",
