@@ -19,6 +19,8 @@ Quickly generate a highly performant photo gallery from this template by clickin
 - CSS preprocessor SCSS
 
 ## Local Setup
+**Prerequisites:** [Node.js](https://nodejs.org) **v22+** (required for `@11ty/eleventy-img` v7+)
+
 1. Clone this repo: `git clone https://github.com/tannerdolby/eleventy-photo-gallery.git`
 2. Navigate to your local copy of the project: `cd eleventy-photo-gallery`
 3. Install dependencies: `npm install`
