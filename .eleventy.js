@@ -1,10 +1,10 @@
-const CleanCSS = require("clean-css");
-const { minify } = require("terser");
-const metagen = require("eleventy-plugin-metagen");
-const eleventyNavigation = require("@11ty/eleventy-navigation");
-const Image = require("@11ty/eleventy-img");
+import CleanCSS from "clean-css";
+import { minify } from "terser";
+import metagen from "eleventy-plugin-metagen";
+import eleventyNavigation from "@11ty/eleventy-navigation";
+import Image from "@11ty/eleventy-img";
 
-module.exports = (eleventyConfig) => {
+export default function(eleventyConfig) {
 
   eleventyConfig.addPlugin(metagen);
   eleventyConfig.addPlugin(eleventyNavigation);
@@ -13,8 +13,6 @@ module.exports = (eleventyConfig) => {
     "md",
     "njk"
   ]);
-
-  markdownTemplateEngine: "njk";
 
   // Perform manual passthrough file copy to include directories in the build output _site
   eleventyConfig.addPassthroughCopy("./src/images");
@@ -66,7 +64,7 @@ module.exports = (eleventyConfig) => {
     const IMAGE_DIR = imgDir || "./src/images/";
     const metadata = await Image(IMAGE_DIR + src, {
       widths: widths || [300, 480, 640, 1024],
-      formats: ["webp", "jpeg"],
+      formats: ["webp", "avif", "jpeg"],
       urlPath: "/img/",
       outputDir: "_site/img",
       defaultAttributes: {
@@ -107,6 +105,7 @@ module.exports = (eleventyConfig) => {
       includes: "_includes",
     },
     templateFormats: ["md", "liquid", "njk"],
-    passthroughFileCopy: true
+    passthroughFileCopy: true,
+    markdownTemplateEngine: "njk"
   }
 };
