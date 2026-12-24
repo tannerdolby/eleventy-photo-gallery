@@ -17,6 +17,8 @@
     }
 
     .showcase-img {
+        // "cover" fills the container but may crop the image.
+        // Use "contain" to preserve the full image, but it may leave empty space e.g. "letterboxing".
         object-fit: cover;
         max-width: 100%;
         height: 90vh;
