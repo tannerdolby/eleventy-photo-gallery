@@ -16,9 +16,8 @@ export default function(eleventyConfig) {
 
   // Perform manual passthrough file copy to include directories in the build output _site
   eleventyConfig.addPassthroughCopy("./src/images");
-  eleventyConfig.addPassthroughCopy("./src/photos");
-  eleventyConfig.addPassthroughCopy("./src/css");
-  eleventyConfig.addPassthroughCopy("./src/js");
+  eleventyConfig.addPassthroughCopy("./src/_includes/css");
+  eleventyConfig.addPassthroughCopy("./src/_includes/js");
   eleventyConfig.addPassthroughCopy("./src/favicon_data");
 
   // Create css-clean CSS Minifier filter

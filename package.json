@@ -1,6 +1,6 @@
 {
   "name": "eleventy-photo-gallery",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "description": "A photo gallery starter kit built with the static site generator Eleventy",
   "main": ".eleventy.js",
   "type": "module",
@@ -41,7 +41,7 @@
     "@11ty/eleventy-img": "^7.1.1",
     "@11ty/eleventy-navigation": "^0.3.3",
     "clean-css": "^4.2.3",
-    "eleventy-plugin-metagen": "^1.8.4",
+    "eleventy-plugin-metagen": "^1.8.6",
     "npm-run-all": "^4.1.5",
     "sass": "^1.39.0",
     "terser": "^5.51.3"

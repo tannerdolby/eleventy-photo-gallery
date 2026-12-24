@@ -8,6 +8,20 @@
     box-sizing: border-box;
 }
 
+:root {
+    @include generate-theme(light);
+
+    &[data-theme="dark"] {
+        @include generate-theme(dark);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        @include generate-theme(dark);
+    }
+}
+
 .sr-only {
     @include visually-hidden();
 }
@@ -16,7 +30,8 @@ body {
     margin: 0;
     padding: 0;
     min-height: 100vh;
-    background: $page-background;
+    background: var(--theme-background);
+    color: var(--theme-body-text);
     font-family: $system-font;
     font-size: 16px;
     line-height: 1.6;
@@ -37,13 +52,14 @@ p {
 }
 
 a {
-    color: $link-blue-accessible;
+    color: var(--theme-link);
     text-decoration: none;
     font-family: $system-font;
 
-    &:hover, &:focus {
+    &:hover,
+    &:focus {
         text-decoration: underline;
-        color: $link-blue-accessible-hover;
+        color: var(--theme-link-hover);
     }
 }
 
@@ -52,22 +68,13 @@ main {
         margin-bottom: 24px;
     }
 
-    h1, h2, h3, h4, h5, h6 {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
         margin-bottom: 24px;
-    }
-
-    .gallery {
-        margin: 3rem auto;
-        max-width: 1100px;
-        padding: 0 1.5rem;
-    }
-
-    .gallery-header {
-        max-width: 1100px;
-        padding: 0 1.5rem;
-        margin: 0 auto;
-        margin-bottom: 2rem;
-        font-size: 30px;
     }
 }
 
@@ -78,8 +85,8 @@ main {
     transform: translateY(-10rem);
     transition: transform .3s ease-in-out;
     padding: .5rem;
-    background: rgb(255, 255, 255);
-    color: #222;
+    background: var(--theme-background);
+    color: var(--theme-primary-text);
     z-index: 999;
 
     &:focus {
@@ -87,22 +94,23 @@ main {
     }
 }
 
-h1, h2, h3, h4, h5 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     font-family: $system-font;
-    color: #212121;
+    color: var(--theme-primary-text);
 }
 
-h1, .h1 {
-    $min-size: 2.75rem;
-    $pref-size: 8vw;
-    $max-size: 3.25rem;
+h1,
+.h1 {
     font-size: clamp(2.75rem, 8vw, 3.25rem);
 }
 
-h2, .h2 {
-    $min-size: 1.5rem;
-    $pref-size: 5vw;
-    $max-size: 1.8rem;
+h2,
+.h2 {
     font-size: clamp(1.5rem, 5vw, 1.8rem);
 }
 
@@ -110,41 +118,16 @@ h2, .h2 {
     margin-top: 3rem;
 }
 
-.about-page {
-    min-height: 100vh; 
-    display: flex; 
-    flex-direction: column;
-}
-
-.about-v {
-    margin-top: auto;
-}
-
-.image-description {
-    display: flex; 
-    flex-direction: column; 
-    justify-content: center; 
-    align-items: center; 
-    margin: 1.5rem auto 0 auto;
-    padding-left: 1rem;
-    padding-right: 1rem;
-
-    h1 {
-        margin-bottom: .8rem;
-        text-align: center;
-    }
-}
-
 .page-banner {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
-    margin: 0 auto 1em auto;
+    margin: 0 auto 1em;
     max-width: 1100px;
     padding-left: 1.5rem;
     padding-right: 1.5rem;
-    color: #212141;
+    color: var(--theme-page-banner);
 
     p {
         font-size: 1rem;
@@ -156,27 +139,6 @@ h2, .h2 {
     }
 }
 
-.about-me-content {
-    .about-socials {
-        padding-left: 30px;
-        margin-bottom: 24px;
-    }
-}
-
-.about-socials {
-    li {
-        margin: .75rem auto;
-        list-style: disc;
-    }
-}
-
-.about-me-content {
-    max-width: 80ch;
-    margin: 3rem auto;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-}
-
 .gt {
     margin-left: 3px;
 }
@@ -186,7 +148,7 @@ h2, .h2 {
 }
 
 .main-container {
-    margin: 3rem auto 2rem auto;
+    margin: 3rem auto 2rem;
 }
 
 /* Media Queries */
@@ -202,12 +164,14 @@ h2, .h2 {
         .footer-content {
             p {
                 margin-top: 1.25rem;
-                margin-bottom: 24px;
+                margin-bottom: .5rem;
             }
+
             .footer-info {
                 &.home {
                     flex-direction: column;
                 }
+
                 &.featured {
                     flex-direction: column;
                     justify-content: center;
@@ -230,8 +194,8 @@ h2, .h2 {
         margin: 0 .75rem;
     }
 }
- 
- @media screen and (max-width: 650px) {
+
+@media screen and (max-width: 650px) {
     .gallery-item {
         a {
             .gallery-photo {
@@ -240,15 +204,15 @@ h2, .h2 {
             }
         }
     }
-    
+
     .featured-img {
         .showcase-img {
             height: 65vh;
         }
     }
- }
- 
- @media screen and (max-width: 565px) {
+}
+
+@media screen and (max-width: 565px) {
     .page-banner {
         h1 {
             text-align: left;
@@ -260,8 +224,8 @@ h2, .h2 {
             padding: 0 1rem;
         }
     }
- }
- 
+}
+
 @media screen and (max-width: 450px) {
     header {
         .nav-main {
@@ -290,24 +254,18 @@ h2, .h2 {
                     justify-content: flex-start;
                     align-items: center;
                 }
+
                 &.featured {
                     flex-direction: column;
-                    justify-content: center;   
+                    justify-content: center;
                 }
             }
         }
     }
-    footer .footer-content .footer-info.home {
-        justify-content: flex-start;
-        align-items: center;
-    }
-    footer .footer-content .footer-info.featured {
-        flex-direction: column;
-        justify-content: center;
-    }
+
 }
- 
- @media screen and (max-width: 415px) {
+
+@media screen and (max-width: 415px) {
     .main-container {
         margin-top: 2rem;
     }
@@ -321,8 +279,8 @@ h2, .h2 {
     header .nav-main .nav-list .link {
         padding: 10px;
     }
- }
- 
+}
+
 /* Moto G4 width width=360px which Lighthouse runs audit on */
 @media screen and (max-width: 375px) {
     header {
@@ -334,14 +292,15 @@ h2, .h2 {
             }
         }
     }
-    
+
     .featured-img {
         margin: 0;
         padding: 0;
         align-items: center;
 
         .prev-next {
-            padding: 0 1.5rem;
+            margin-top: 1rem;
+            padding: 0 1rem;
         }
 
         h1 {
@@ -349,6 +308,7 @@ h2, .h2 {
             margin: 0 auto 1em auto;
         }
     }
+
     .image-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));

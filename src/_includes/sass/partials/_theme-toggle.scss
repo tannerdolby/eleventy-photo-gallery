@@ -1,0 +1,45 @@
+@use "../vars/" as *;
+
+input[type="checkbox"].switch {
+  --toggle-border: #{$toggle-border};
+  --toggle-focus: #{$toggle-focus};
+
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  width: 48px;
+  height: 26px;
+  margin: 0;
+  border: 1px solid var(--toggle-border);
+  border-radius: 13px;
+  background: var(--theme-toggle-track);
+  cursor: pointer;
+  outline: none;
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.2s;
+}
+
+/* The sliding knob with the Sun emoji */
+input[type="checkbox"].switch::after {
+  content: var(--theme-toggle-icon);
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--theme-toggle-knob);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  line-height: 1;
+  transform: translateX(var(--theme-toggle-knob-position));
+  transition: transform 0.3s cubic-bezier(0.2, 0.85, 0.32, 1.2), background 0.3s;
+}
+
+input[type="checkbox"].switch:focus-visible {
+  box-shadow: 0 0 0 var(--toggle-focus);
+}

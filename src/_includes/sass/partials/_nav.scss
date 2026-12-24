@@ -1,3 +1,6 @@
+@use "../vars/" as *;
+@use "../mixins" as *;
+
 header {
     .nav-main {
         margin: 1rem auto 0 auto;
@@ -7,53 +10,65 @@ header {
         align-items: center;
         padding: .9rem 1.5rem;
 
-        a {
-            &:hover {
-                background: rgb(233, 233, 233);
-                text-decoration: none;
-            }
-        }
-
         .nav-list {
             display: flex;
             justify-content: center;
             align-items: center;
             padding-left: 0;
             list-style: none;
-            border-top: 1px solid lightgray;
-            border-bottom: 1px solid lightgray;
+            border-top: 1px solid $border-color;
+            border-bottom: 1px solid $border-color;
             width: 100%;
 
             li {
                 margin: 0 1rem;
             }
-            
-            a {
-                &:hover {
-                    background: rgb(233, 233, 233);
-                    background: rgb(237, 237, 237);
-                    text-decoration: none;
-                }
+
+            li:first-child, li:last-child {
+                margin-left: auto;
             }
 
+            li:last-child {
+                flex: 0 0 auto;
+            }
+            
             .link {
-                color: #212121;
-                padding: .8rem .75rem;
-                margin: 0 .4rem;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 44px;
+                color: var(--theme-primary-text);
+                padding: 0 .75rem;
+                margin: 0;
                 font-size: 16px;
-                font-size: clamp(1.0625rem, 4vw, 1.2rem);
+                font-size: clamp(0.9rem, 4vw, 1.1rem);
+                font-weight: 400;
+                line-height: 1;
                 text-decoration: none;
-                display: block;
+                transition: background-color 0.2s ease, color 0.2s ease;
 
                 &:first-child {
                     margin-left: 0;
+                }
+
+                &:hover {
+                    background: var(--theme-nav-list-hover);
+                }
+
+                &:focus-visible {
+                    outline: 3px solid var(--theme-focus-ring);
+                    outline-offset: 2px;
+                }
+
+                &[aria-current="page"] {
+                    background: var(--theme-nav-active);
                 }
             }
         }
 
         .home-button {
             text-decoration: none;
-            color: #212121;
+            color: var(--theme-primary-text);
             padding-right: .5rem;
             font-size: 24px;
             font-size: clamp(1.3rem, 4vw, 1.5rem);
@@ -70,7 +85,7 @@ header {
 
         div {
             p {
-                color: #333;
+                color: var(--theme-secondary-text);
             }
             &:first-child {
                 margin-right: 2rem;
@@ -78,29 +93,34 @@ header {
         }
 
         .home-button {
-            display: block;
+            display: inline-flex;
+            width: fit-content;
             font-size: 28px;
             font-size: clamp(26px, 4vw, 28px);
-            color: #222;
+            color: var(--theme-primary-text);
             margin-bottom: 14px;
         }
 
         .hire-me {
-            border: 1px solid #111;
+            @include control-button();
+
+            border: 1px solid var(--theme-button-border);
             margin-top: 3px;
-            padding: .5rem 1rem;
-            text-decoration: none;
-            height: fit-content;
-            height: -moz-fit-content;
-            border-radius: 3px;
-            background: #1e262b;
-            color: #fff;
-            font-weight: 400;
+            padding: 0 1rem;
+            background: var(--theme-button-background);
+            color: var(--theme-button-text);
             white-space: nowrap;
 
             &:hover {
-                background: #1a1f24;
+                background: var(--theme-button-hover);
             }
         }
+    }
+
+    .nav-actions {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-end;
     }
 }

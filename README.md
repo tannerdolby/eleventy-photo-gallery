@@ -16,6 +16,7 @@ Quickly generate a highly performant photo gallery from this template by clickin
 - Featured image pages with pagination
 - Gallery page
 - About me page
+- Persisted light/dark theme toggle with system preference fallback
 - CSS preprocessor SCSS
 
 ## Local Setup
@@ -65,6 +66,8 @@ If you don't want to use a [global data file](https://www.11ty.dev/docs/data-glo
 ## Compiling SCSS to CSS
 All of the projects CSS is compiled from Sass at build-time. The main SCSS file is `src/_includes/sass/style.scss` and thats where partials, mixins, and variables are loaded in with `@use` rules. 
 
+Theme colors and shared Sass values live in `src/_includes/sass/vars/_variables.scss`. Component-specific styles are organized in `src/_includes/sass/partials/`.
+
 If you want to change up the styles, you can write directly in `style.scss` for the changes to be compiled and used. 
 
 <details>
@@ -83,6 +86,18 @@ Otherwise, if you want to continue using a "modular" approach with separate SCSS
 _Read more about loading members and namespaces here in [Sass docs](https://sass-lang.com/documentation/at-rules/use#loading-members)_
 
 </details>
+
+## Customizing social links
+Social links are configured in `src/_data/site.json`. Each social entry uses a `url` and a display `label`:
+
+```json
+{
+    "github": {
+        "url": "https://github.com/tannerdolby",
+        "label": "GitHub"
+    }
+}
+```
 
 ## Contributing 
 Feel free to report any issues and submit feature requests. I built this template for others to use so don't hesitate to let me know what you'd like to see added or modified.

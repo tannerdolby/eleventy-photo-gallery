@@ -1,3 +1,11 @@
+@use "../vars/" as *;
+
+.gallery {
+    margin: 3rem auto;
+    max-width: 1100px;
+    padding: 0 1.5rem;
+}
+
 .main-gallery {
     max-width: 1100px;
     margin: 3rem auto 0 auto;
@@ -36,13 +44,20 @@
 
             p {
                 margin-bottom: 0;
-                color: #333;
+                color: var(--theme-secondary-text);
             }
         }
     }
 
     a {
-        color: #212121;
+        color: var(--theme-primary-text);
+        overflow: hidden;
+        border-radius: 2px;
+
+        &:focus-visible {
+            outline: 3px solid var(--theme-focus-ring);
+            outline-offset: 3px;
+        }
 
         .gallery-photo {
             max-width: 100%;
@@ -50,11 +65,11 @@
             max-height: 500px;
             object-fit: cover;
             border-radius: 2px;
-            filter: brightness(99%);
-            transition: filter 0.5s ease;
+            filter: brightness(100%);
+            transition: filter 0.2s ease;
 
             &:hover {
-                filter: brightness(105%);
+                filter: brightness(108%);
                 transform-origin: 50% 50%;
                 cursor: pointer;
             }
@@ -66,11 +81,9 @@
     list-style: none;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
-    gap: 3px;
+    gap: 4px;
     max-width: 1100px;
     margin: 1rem auto 3rem auto;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
 
     .image-container {
         width: 100%;
@@ -84,21 +97,20 @@
                 height: 100%;
                 width: 100%;
                 transform-origin: 50% 50%;
-                filter: brightness(99%);
+                filter: brightness(100%);
                 transition: filter 0.5s ease;
             }
             img {
                 &:hover {
                     filter: brightness(110%);
-                    box-shadow: 0px 0px 0px 2px #000;
+                    box-shadow: 0 0 0 2px var(--theme-image-outline);
                     transform-origin: 50% 50%;
                     cursor: pointer;
                 }
             }
-            &:focus {
-                img {
-                    border: 3px solid #07c;
-                }
+            &:focus-visible {
+                outline: 3px solid var(--theme-focus-ring);
+                outline-offset: 3px;
             }
         }
     }

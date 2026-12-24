@@ -20,7 +20,7 @@ layout: main.njk
 
   <ul class="about-socials">
     {% for key, value in site.socials %}
-      <li><a href="{{ value }}">{{ key | title }}</a></li>
+      <li><a href="{{ value.url }}">{{ value.label }}</a></li>
     {% endfor %}
   </ul>
 
