@@ -21,6 +21,7 @@
             {% include "css/style.css" %}
             {% include "css/reset.css" %}
         {% endset %}
+        <script>{% include "js/theme-init.js" %}</script>
         <style>
             {{ css | cssmin | safe }}
         </style>
@@ -32,5 +33,7 @@
         {{ content | safe }}
 
         {% include "partials/footer.njk" %}
+
+        <script>{% include "js/theme-toggle.js" %}</script>
     </body>
 </html>

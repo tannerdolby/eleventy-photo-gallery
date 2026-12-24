@@ -1,3 +1,6 @@
+@use "../vars/" as *;
+@use "../mixins" as *;
+
 .featured-img {
     display: flex;
     flex-direction: column;
@@ -14,12 +17,14 @@
     }
 
     .showcase-img {
-        object-fit: cover; /* use 'cover' to ensure the image fills the content box, but it may crop parts of the original image */
-        // object-fit: contain; /* use 'contain' to ensure intrinsic image size is used to prevent image cropping but causes letterboxing" */
+        // "cover" fills the container but may crop the image.
+        // Use "contain" to preserve the full image, but it may leave empty space e.g. "letterboxing".
+        object-fit: cover;
         max-width: 100%;
         height: 90vh;
         max-height: 600px;
-        margin: 1rem auto 1rem auto;
+        margin: 1rem auto 0;
+        border-radius: 4px;
     }
 
     .prev-next {
@@ -30,27 +35,36 @@
         margin-bottom: 1rem;
 
         a {
-            padding: 7px 10px;
-            border: 1px solid lightgray;
-            border-radius: 3px;
-            text-decoration: none;
-            background: inherit;
+            @include control-button();
+
+            padding: 0 1rem;
+            border: 1px solid var(--theme-control-border);
             font-size: 1em;
-            color: #333;
-            background: rgb(242, 242, 242);
+            color: var(--theme-secondary-text);
+            background: var(--theme-featured-control-background);
 
             &:hover {
-                background: rgb(237, 237, 237);
+                background: var(--theme-nav-list-hover);
             }
+        }
+
+        .next:only-child {
+            margin-left: auto;
         }
     }
 
     .image-description {
-        .credit {
-            text-decoration: underline;
-            &:hover {
-                text-decoration: none;
-            }
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin: 2rem auto 0;
+        padding: 0 1rem;
+
+        h1 {
+            margin-bottom: .8rem;
+            text-align: center;
         }
+
     }
 }

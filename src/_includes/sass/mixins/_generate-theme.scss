@@ -1,0 +1,9 @@
+@use "../vars" as *;
+
+@mixin generate-theme($theme-name) {
+    $theme-map: map-get($themes, $theme-name);
+
+    @each $key, $value in $theme-map {
+        #{$key}: #{$value};
+    }
+}

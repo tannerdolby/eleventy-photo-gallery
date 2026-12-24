@@ -29,6 +29,7 @@ url: https://eleventy-gallery.netlify.app
             {% include "css/style.css" %}
             {% include "css/reset.css" %}
         {% endset %}
+        <script>{% include "js/theme-init.js" %}</script>
         <style>
             {{ css | cssmin | safe }}
         </style>
@@ -38,7 +39,7 @@ url: https://eleventy-gallery.netlify.app
         {% include "partials/nav.njk" %}
         <main id="main" class="main-container">
             <div class="featured-img">
-                <div class="image-container">
+                <figure class="image-container">
                     {% img
                         src=image.src,
                         alt=image.alt,
@@ -46,25 +47,26 @@ url: https://eleventy-gallery.netlify.app
                         className="showcase-img",
                         sizes="(max-width: 480px) 33.3vw, (min-width: 640px) 50vw, (min-width: 1000px) 100vw, 33.3vw"
                     %}
-                    <div class="image-description">
+                    <figcaption class="image-description">
                         <h1 class="h2">{{ image.title }}</h1>
                         <p>{{ image.credit }} on <a class="credit" href="{{ image.linkToAuthor }}">Pexels</a></p>
-                    </div>
+                    </figcaption>
                     <div class="prev-next">
                         {% if pagination.href.previous %}
                             <a class="prev" href="{{ pagination.href.previous }}#main"><span class="lt">&larr;</span> Prev</a>
                         {% endif %}
                         {% if pagination.href.next %}
                             {% if not pagination.href.previous %}
-                            <a class="next" style="margin-left: auto; margin-right: 0;" href="{{ pagination.href.next }}#main">Next <span class="gt">&rarr;</span></a>
+                            <a class="next" href="{{ pagination.href.next }}#main">Next <span class="gt">&rarr;</span></a>
                             {% else %}
                             <a class="next" href="{{ pagination.href.next }}#main">Next <span class="gt">&rarr;</span></a>
                             {% endif %}
                         {% endif %}
                     </div>
-                </div>
+                </figure>
             </div>
         </main>
         {% include "partials/footer.njk" %}
+        <script defer>{% include "js/theme-toggle.js" %}</script>
     </body>
 </html>

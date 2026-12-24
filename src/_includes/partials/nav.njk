@@ -5,14 +5,17 @@
             <a class="home-button" href="/">{{ site.author.firstName }} {{ site.author.lastName }}</a>
             <p class="home-about">{{ site.author.about }}</p>
         </div>
-        <a class="hire-me" href="/about/#contact-me">Hire Me</a>
+        <div class="nav-actions">
+            <a class="hire-me" href="/about/#contact-me">Hire Me</a>
+        </div>
     </div>
     <nav class="nav-main">
         <ul class="nav-list">
             {% for link in navigation %}
-            <li><a href="{{ link.url | url }}" class="link">{{ link.title }}</a></li>
+            <li><a href="{{ link.url | url }}" class="link"{% if page.url == link.url or (link.url == "/gallery/" and page.url.startsWith(link.url)) %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
             {% endfor %}
             <li><a class="link" href="https://github.com/tannerdolby/eleventy-photo-gallery">Code</a></li>
+            <li><input id="theme-toggle" class="switch" type="checkbox" switch /></li>
         </ul>
     </nav>
 </header>

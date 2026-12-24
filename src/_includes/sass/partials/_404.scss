@@ -7,13 +7,18 @@
     padding-right: 1.5rem;
     overflow: hidden;
     background: inherit;
-    min-height: 100vh;
 
     ul {
         padding-left: 0;
         li {
-            padding: 12px 14px;
-            margin: 10px auto;
+            margin: 4px auto;
+        }
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0 14px;
         }
     }
 }
